@@ -1,0 +1,204 @@
+<Window x:Class="BedroukMacroController.ManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BEDROUK Macro Studio · Workspace" Height="720" Width="900"
+        MinHeight="620" MinWidth="760" WindowStartupLocation="CenterOwner"
+        Background="#090B15" Foreground="#E9ECF5" FontFamily="Segoe UI"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F6F4FF"/>
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="13,8"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="9,7"/>
+            <Setter Property="Margin" Value="0,4,0,12"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#101522"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="Margin" Value="0,4,0,12"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="Foreground" Value="#C5CBE0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="Label">
+            <Setter Property="Foreground" Value="#AAB3CB"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+        <Style TargetType="Border" x:Key="Card">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <StackPanel>
+                <TextBlock Text="WORKSPACE" Foreground="#A78BFA" FontSize="10" FontWeight="Bold"/>
+                <TextBlock Text="Control center" FontSize="26" FontWeight="Bold" Margin="0,2,0,0"/>
+                <TextBlock x:Name="WorkspaceStatus" Text="Settings, profiles and activity are stored locally on this PC." Foreground="#929CB8" FontSize="12" Margin="0,3,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <TabControl x:Name="WorkspaceTabs" Grid.Row="1" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource PanelBorderBrush}">
+            <TabItem Header="Settings">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="18">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Appearance" FontSize="17" FontWeight="Bold"/>
+                                <TextBlock Text="Choose a dark surface and an accent that matches your workspace." Foreground="#929CB8" FontSize="11" Margin="0,4,0,12"/>
+                                <TextBlock Text="Theme" Style="{StaticResource Label}"/>
+                                <ComboBox x:Name="ThemeCombo"/>
+                                <TextBlock Text="Accent color" Style="{StaticResource Label}"/>
+                                <ComboBox x:Name="AccentCombo"/>
+                                <TextBlock Text="Interface language" Style="{StaticResource Label}"/>
+                                <ComboBox x:Name="LanguageCombo"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Global keyboard shortcuts" FontSize="17" FontWeight="Bold"/>
+                                <TextBlock Text="Choose unique function keys. Windows may reject a shortcut already registered by another application." Foreground="#929CB8" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Auto Clicker" Style="{StaticResource Label}"/><ComboBox x:Name="ClickHotkeyCombo"/>
+                                        <TextBlock Text="Hold Key" Style="{StaticResource Label}"/><ComboBox x:Name="HoldHotkeyCombo"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Emergency Stop" Style="{StaticResource Label}"/><ComboBox x:Name="StopHotkeyCombo"/>
+                                        <TextBlock Text="Farming Mode" Style="{StaticResource Label}"/><ComboBox x:Name="FarmHotkeyCombo"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="SaveSettingsButton" Content="Save settings" Background="#1C765B" BorderBrush="#279B78"/>
+                            <Button x:Name="ResetSettingsButton" Content="Restore defaults"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Profiles">
+                <Grid Margin="18">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Saved profiles" FontSize="17" FontWeight="Bold" Margin="0,0,0,12"/>
+                            <ListBox x:Name="ProfilesList" Background="{DynamicResource InputBrush}" Foreground="#F2F3FA" BorderBrush="{DynamicResource PanelBorderBrush}" Padding="6" DisplayMemberPath="Name"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Profile actions" FontSize="17" FontWeight="Bold"/>
+                                <TextBlock Text="Name" Style="{StaticResource Label}"/>
+                                <TextBox x:Name="ProfileNameBox"/>
+                                <WrapPanel>
+                                    <Button x:Name="CreateProfileButton" Content="Create from current"/>
+                                    <Button x:Name="ApplyProfileButton" Content="Apply selected" Background="#1C765B" BorderBrush="#279B78"/>
+                                    <Button x:Name="UpdateProfileButton" Content="Update from current"/>
+                                    <Button x:Name="RenameProfileButton" Content="Rename"/>
+                                    <Button x:Name="DuplicateProfileButton" Content="Duplicate"/>
+                                    <Button x:Name="DeleteProfileButton" Content="Delete" Background="#512936" BorderBrush="#8B4656"/>
+                                    <Button x:Name="ImportProfileButton" Content="Import JSON"/>
+                                    <Button x:Name="ExportProfileButton" Content="Export JSON"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="ProfileSummary" Text="Select a profile to view its details." Foreground="#929CB8" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Activity Log">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="ActivitySearchBox" Grid.Column="0" Margin="0" ToolTip="Search activity messages"/>
+                        <ComboBox x:Name="ActivityCategoryCombo" Grid.Column="2" Margin="0"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Grid.Row="1">
+                        <Button x:Name="RefreshActivityButton" Content="Refresh"/>
+                        <Button x:Name="ExportActivityButton" Content="Export .txt"/>
+                        <Button x:Name="ClearActivityButton" Content="Clear log" Background="#512936" BorderBrush="#8B4656"/>
+                    </StackPanel>
+                    <ListBox x:Name="ActivityList" Grid.Row="2" Background="{DynamicResource InputBrush}" Foreground="#DDE3F5" BorderBrush="{DynamicResource PanelBorderBrush}" Padding="8" FontFamily="Consolas" FontSize="11"/>
+                    <TextBlock Grid.Row="3" Text="The log is saved locally and capped to prevent unbounded file growth." Foreground="#929CB8" FontSize="11" Margin="0,10,0,0"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Help">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="18">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Quick start" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="1. Configure the Auto Clicker interval, press duration, start delay and optional click limit.&#10;2. Select the mouse button and start the module.&#10;3. Switch to the intended application during the start delay.&#10;4. Use Pause / Resume or Stop from the dashboard.&#10;5. F8 (or your configured emergency shortcut) releases all inputs tracked by this app." TextWrapping="Wrap" Foreground="#C3CBE0" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Safety and troubleshooting" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="• Keep the emergency-stop control available and test macros in a safe, permitted environment.&#10;• The target application and this app may need the same Windows privilege level.&#10;• Very short intervals are limited by Windows scheduling and the target application.&#10;• If a key or button appears held after an error, press Emergency Stop and close the app normally.&#10;• Some games, services and applications prohibit automated input; respect their rules." TextWrapping="Wrap" Foreground="#C3CBE0" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Data and privacy" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="Settings, profiles and activity logs are stored in your Windows LocalAppData folder. No account or network connection is required for the core features." TextWrapping="Wrap" Foreground="#C3CBE0" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="About">
+                <Grid Margin="18">
+                    <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="BEDROUK" Foreground="#A78BFA" FontSize="11" FontWeight="Bold"/>
+                            <TextBlock Text="Macro Studio" FontSize="30" FontWeight="Bold" Margin="0,2,0,8"/>
+                            <TextBlock Text="Version 1.2.0" Foreground="#AEB8D0"/>
+                            <TextBlock Text="A Windows desktop macro utility focused on predictable input handling, safe cancellation and a refined dark interface." TextWrapping="Wrap" Foreground="#C3CBE0" Margin="0,12,0,12"/>
+                            <TextBlock Text="Built with C# · WPF · .NET 10 LTS" Foreground="#929CB8"/>
+                            <TextBlock Text="All input operations are local. The app does not require Python, a server or an account." Foreground="#929CB8" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <DockPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock Text="Changes take effect after saving. Running macros must be stopped before switching profiles." Foreground="#8C96B2" FontSize="10" VerticalAlignment="Center"/>
+            <Button DockPanel.Dock="Right" Content="Close" Click="Close_Click" Margin="8,0,0,0"/>
+        </DockPanel>
+    </Grid>
+</Window>

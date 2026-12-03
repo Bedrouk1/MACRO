@@ -1,0 +1,20 @@
+# Build and publish output
+bin/
+obj/
+publish/
+artifacts/
+TestResults/
+
+# Visual Studio / editor state
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Temporary and OS files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
