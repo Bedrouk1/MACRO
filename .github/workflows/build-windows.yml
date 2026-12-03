@@ -1,0 +1,42 @@
+name: Build BEDROUK Macro Studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows x64 EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Show .NET information
+        run: dotnet --info
+
+      - name: Restore
+        run: dotnet restore .\BedroukMacroController.csproj
+
+      - name: Build
+        run: dotnet build .\BedroukMacroController.csproj --configuration Release --no-restore
+
+      - name: Publish single-file Windows application
+        run: dotnet publish .\BedroukMacroController.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false --output .\artifacts\publish
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEDROUK-Macro-Studio-v1.2.0-win-x64
+          path: .\artifacts\publish\BEDROUKMacroStudio.exe
+          if-no-files-found: error
+          retention-days: 14
